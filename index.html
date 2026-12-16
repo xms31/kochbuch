@@ -17,9 +17,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0c0a08;--card:#14110d;--ink:#f3ead9;--mute:#a69780;--line:#241e16;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:#d6ad5e;--sat:env(safe-area-inset-top);--sab:max(8px,min(env(safe-area-inset-bottom),22px))}
+:root{color-scheme:dark;--bg:#0c0a08;--card:#14110d;--ink:#f3ead9;--mute:#a69780;--line:#241e16;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:#d6ad5e;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
@@ -296,7 +297,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 2.2</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.3</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -311,7 +312,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:#080706;border-top:1px solid #3d3020;padding-bottom:var(--sab);z-index:5}
 nav .in{max-width:760px;margin:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 4px;font-size:12px;color:var(--mute);min-height:54px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);min-height:58px}
 nav button.on{color:var(--redink);font-weight:600}
 nav button[hidden]{display:none}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -891,13 +892,6 @@ $("#cpy").onclick=async e=>{const its=shopItems().filter(i=>!S.list.checked[i.ke
 $("#vid").onclick=fromVideo;$("#web").onclick=()=>fromWeb();
 $("#hoHere").onclick=()=>{handoff=false;$("#handoff").classList.remove("on");go("bibliothek");work()};$("#ext").onclick=fromText;
 addEventListener("hashchange",route);
-function fixNav(){
-  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
-  const n=document.querySelector("nav");if(!ios||!sa){n.style.bottom="0";return}
-  const gap=Math.round(screen.height-innerHeight);
-  n.style.bottom=gap>8&&gap<200?(-gap)+"px":"0";
-}
-fixNav();addEventListener("resize",fixNav);addEventListener("orientationchange",()=>setTimeout(fixNav,300));setTimeout(fixNav,800);
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 lsLoad();render();fillSettings();renderAcc();route();setTimeout(work,4000);
