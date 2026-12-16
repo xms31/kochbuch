@@ -13,10 +13,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png" type="image/png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Inter;font-style:normal;font-display:swap;font-weight:100 900;src:url(fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#0c0a08;--card:#14110d;--ink:#f3ead9;--mute:#a69780;--line:#241e16;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:#d6ad5e;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
 html{min-height:100%;background:var(--bg)}
@@ -303,7 +303,43 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 2.6</p>
+  <div class="card guide" id="datenschutz">
+    <h2>Datenschutz</h2>
+    <p class="small" style="margin:0 0 6px">In einfachen Worten: Was die App speichert, wo und wer es sehen kann.</p>
+    <details><summary>Was gespeichert wird</summary>
+      <ul>
+        <li><b>Dein Konto:</b> E-Mail-Adresse und Passwort (das Passwort nur verschlüsselt, niemand kann es lesen).</li>
+        <li><b>Deine Inhalte:</b> Rezepte, Fotos, Wochenplan, Einkaufsliste, dein Anzeigename.</li>
+        <li><b>Dein Gemini-Schlüssel:</b> damit die App in deinem Namen Rezepte auslesen kann.</li>
+        <li>Keine Werbung, kein Tracking, keine Analyse-Tools.</li>
+      </ul>
+    </details>
+    <details><summary>Wo die Daten liegen</summary>
+      <ul>
+        <li><b>Konto und Inhalte:</b> bei Google Firebase, Datenbank-Standort in Europa.</li>
+        <li><b>Die App selbst</b> liegt bei GitHub Pages. GitHub sieht dabei technisch bedingt deine IP-Adresse.</li>
+        <li>Auf deinem Gerät wird eine Kopie zwischengespeichert, damit die App auch offline startet.</li>
+      </ul>
+    </details>
+    <details><summary>Wer was sehen kann</summary>
+      <ul>
+        <li><b>Deine Rezepte, Pläne und Listen</b> siehst nur du.</li>
+        <li><b>Geteilte Rezepte</b> („Mit Freunden teilen“) sehen alle Mitglieder mit deinem Anzeigenamen.</li>
+        <li>Der <b>Betreiber</b> der App hat als Inhaber des Firebase-Projekts technisch Zugriff auf die gespeicherten Daten und nutzt das nur, wenn es für den Betrieb nötig ist.</li>
+      </ul>
+    </details>
+    <details><summary>Gemini (Rezepte auslesen)</summary>
+      <ul>
+        <li>Beim Auslesen schickt die App den Video- oder Website-Link bzw. den eingefügten Text mit deinem eigenen Schlüssel an Google Gemini.</li>
+        <li>Für Nutzer in der EU wendet Google laut seinen Bedingungen auch im kostenlosen Tarif die strengeren Regeln an: Die Inhalte werden nicht zum Training genutzt, aber für begrenzte Zeit zur Missbrauchserkennung gespeichert.</li>
+        <li>Füg trotzdem keine sensiblen persönlichen Daten in das Textfeld ein.</li>
+      </ul>
+    </details>
+    <details><summary>Konto löschen</summary>
+      <p>Schreib dem Betreiber der App – er löscht dein Konto und alle deine Daten.</p>
+    </details>
+  </div>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.7</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -356,10 +392,18 @@ nav .bd{background:var(--metal);color:#1a1209;font-weight:600;border-radius:999p
 <style>.ho{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}.ho.on{display:flex}.ho img{width:110px;height:110px;border-radius:24px;margin-bottom:20px}.ho h1{font-size:34px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}.ho p{color:var(--mute);max-width:320px;margin:0 auto 20px}</style>
 <div class="ho" id="handoff"><div><img src="icon-192.png" alt=""><h1>Im Kochbuch abgelegt ✓</h1><p>Öffne jetzt deine Kochbuch-App – dort wird das Rezept automatisch ausgelesen – egal ob YouTube-Video oder Rezeptseite. Dieses Fenster kannst du schließen.</p><button class="btn alt" id="hoHere">Lieber hier auslesen</button></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
+<div class="login" id="gate"><div class="in">
+  <img class="logo" src="icon-192.png" alt="">
+  <h1>Fast geschafft</h1>
+  <p class="small">Das Kochbuch ist nur für Freunde. Gib den Einladungscode ein, den du bekommen hast.</p>
+  <label for="gCode">Einladungscode</label><input id="gCode" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <div class="row" style="margin-top:14px"><button class="btn" id="gGo">Freischalten</button><button class="btn alt" id="gOut">Abmelden</button></div>
+  <div class="msg" id="gmsg" role="status"></div>
+</div></div>
 <div class="login" id="login"><div class="in">
   <img class="logo" src="icon-192.png" alt="">
   <h1>Kochbuch</h1>
-  <p class="small">Melde dich an, damit deine Rezepte auf allen Geräten da sind. Neu hier? Konto erstellen – danach brauchst du nur noch einen kostenlosen Gemini-Schlüssel (2 Minuten, die App führt dich hin).</p>
+  <p class="small">Melde dich an, damit deine Rezepte auf allen Geräten da sind. Neu hier? Du brauchst einen Einladungscode von einem Freund. Konto erstellen – danach brauchst du nur noch einen kostenlosen Gemini-Schlüssel (2 Minuten, die App führt dich hin).</p>
   <label for="lMail">E-Mail</label><input id="lMail" type="email" autocomplete="email" autocapitalize="off">
   <label for="lPw">Passwort (mind. 6 Zeichen)</label><input id="lPw" type="password" autocomplete="current-password">
   <div class="row" style="margin-top:14px"><button class="btn" id="lIn">Anmelden</button><button class="btn alt" id="lUp">Konto erstellen</button></div>
@@ -391,7 +435,7 @@ let tag="Alle",FB=null,user=null,pending=null,fbWanted=!!(window.FIREBASE_CONFIG
 let handoff=false,direct=false;
 function tryPending(final){
   if(!pending)return;
-  if(fbWanted&&!user)return;
+  if(fbWanted&&(!user||!member))return;
   if(fbWanted&&!direct){const u=pending;pending=null;handOver(u);return}
   if(S.settings.key){const u=pending;pending=null;if(isYT(u))fromVideo();else fromWeb(u)}
   else if(final||!fbWanted){pending=null;vmsg("Erst unter Einstellungen (Zahnrad oben) den Gemini-Schlüssel eintragen.",1)}
@@ -453,15 +497,34 @@ async function initFirebase(){
     const a=app.initializeApp(cfg);
     const db=fs.initializeFirestore(a,{localCache:fs.persistentLocalCache()});
     const au=auth.getAuth(a);
-    FB={db,au,auth,doc:fs.doc,setDoc:fs.setDoc,deleteDoc:fs.deleteDoc,collection:fs.collection,onSnapshot:fs.onSnapshot};
+    FB={db,au,auth,doc:fs.doc,getDoc:fs.getDoc,setDoc:fs.setDoc,deleteDoc:fs.deleteDoc,collection:fs.collection,onSnapshot:fs.onSnapshot};
     auth.onAuthStateChanged(au,u=>{
       user=u;
       $("#login").classList.toggle("on",!u);
       renderAcc();
-      if(u){setSync("Lädt …");listen();listenShared();$("#seg").hidden=false}else{if(unsub)unsub();if(unsubSh)unsubSh();SH=[];$("#seg").hidden=true;setSeg("mine");S={recipes:[],plan:[],list:{checked:{},extra:[]},settings:{...DEF}};lsSave();render();fillSettings();setSync("")}
+      if(u){setSync("Lädt …");checkMember()}else{$("#gate").classList.remove("on");if(unsub)unsub();if(unsubSh)unsubSh();SH=[];$("#seg").hidden=true;setSeg("mine");S={recipes:[],plan:[],list:{checked:{},extra:[]},settings:{...DEF}};lsSave();render();fillSettings();setSync("")}
     });
   }catch(e){fbWanted=false;$("#login").classList.remove("on");setSync("Nur dieses Gerät");console.error(e);tryPending(true)}
 }
+
+/* ================= Einladungscode ================= */
+let member=false;
+async function checkMember(){
+  try{const d=await FB.getDoc(FB.doc(FB.db,"members",user.uid));member=d.exists()}catch(e){member=false}
+  if(member){$("#gate").classList.remove("on");listen();listenShared();$("#seg").hidden=false;tryPending(false)}
+  else{$("#gate").classList.add("on");setSync("")}
+}
+$("#gGo").onclick=async()=>{
+  const c=$("#gCode").value.trim(),m=$("#gmsg");
+  if(!c){m.textContent="Bitte den Code eingeben.";m.className="msg err";return}
+  m.className="msg";m.textContent="Prüfe …";
+  try{
+    await FB.setDoc(FB.doc(FB.db,"members",user.uid),{code:c,email:user.email||"",at:Date.now()});
+    S.settings={...S.settings,invite:c};
+    m.textContent="";await saveSettings();await checkMember();
+  }catch(e){m.className="msg err";m.textContent="Dieser Code stimmt nicht. Frag nochmal bei deinem Freund nach."}
+};
+$("#gOut").onclick=()=>FB.auth.signOut(FB.au);
 
 /* ================= Login ================= */
 const lmsg=(t,err)=>{const m=$("#lmsg");m.textContent=t;m.className="msg"+(err?" err":"")};
@@ -717,7 +780,7 @@ async function handOver(url){
 }
 let working=false;
 async function work(){
-  if(handoff||working||document.hidden||!S.settings.key||(fbWanted&&!user))return;
+  if(handoff||working||document.hidden||!S.settings.key||(fbWanted&&(!user||!member)))return;
   const r=S.recipes.filter(x=>x.pending).sort((a,b)=>(a.tries||0)-(b.tries||0))[0];if(!r)return;
   working=true;
   try{
@@ -822,9 +885,11 @@ const invText=()=>{const n=user?dispName():"";return `${n?n+" lädt dich ein: ":
 
 Rezepte aus YouTube-Videos und Websites automatisch auslesen, Wochenplan und Einkaufsliste in einem – und kostenlos.
 
-👉 ${appUrl()}
+👉 ${appUrl()}${S.settings.invite?`
 
-So geht's: Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → Konto erstellen. Die App führt dich durch den Rest.`};
+🔑 Einladungscode: ${S.settings.invite}`:""}
+
+So geht's: Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → Konto erstellen → Code eingeben. Die App führt dich durch den Rest.`};
 $("#invWa").addEventListener("click",e=>{e.preventDefault();location.href="https://wa.me/?text="+encodeURIComponent(invText())});
 if(navigator.share){$("#invShare").hidden=false;$("#invShare").onclick=()=>navigator.share({title:"Mein Kochbuch",text:invText()}).catch(()=>{})}
 $("#invCopy").onclick=async e=>{try{await navigator.clipboard.writeText(invText());e.target.textContent="Kopiert ✓"}catch(err){e.target.textContent="Kopieren nicht erlaubt"}};
