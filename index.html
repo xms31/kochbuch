@@ -356,10 +356,12 @@ function drawDetail(){
 const closeOv=()=>$("#ov").classList.remove("on");
 
 /* ================= Formular ================= */
-function editForm(r,isNew){
+function editForm(r,isNew,model){
   r=r||{title:"",servings:2,time:"",tags:[],url:"",ingredients:[],steps:[],nutrition:{}};
   const n=r.nutrition||{},sh=$("#sh");
+  const fastUsed=model&&model===String(S.settings.m2||"").replace(/\s+/g,"");
   sh.innerHTML=`<div class="top"><h2>${isNew?"Rezept prüfen":"Bearbeiten"}</h2><button class="cl" data-close aria-label="Schließen">×</button></div>
+  ${fastUsed?'<p class="msg err" style="margin-top:4px">Das genaue Modell war ausgelastet – ausgelesen mit dem schnellen Modell. Bitte Mengen, Temperatur und Zeiten besonders genau prüfen.</p>':""}
   <label for="fT">Titel</label><input id="fT" value="${esc(r.title)}">
   <div class="row"><div style="flex:1"><label for="fS">Portionen</label><input id="fS" inputmode="numeric" value="${esc(r.servings)}"></div><div style="flex:1"><label for="fZ">Zeit</label><input id="fZ" value="${esc(r.time)}"></div></div>
   <label for="fG">Tags (mit Komma)</label><input id="fG" value="${esc((r.tags||[]).join(", "))}">
@@ -433,16 +435,17 @@ ${SCHEMA}`;
 
 function parseJson(t){t=String(t||"").trim().replace(/^```(json)?/i,"").replace(/```$/,"").trim();const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)return null;try{return JSON.parse(t.slice(a,b+1))}catch(e){return null}}
 
-async function gemini(parts,{video=false,onStatus}={}){
+async function gemini(parts,{video=false,fast=false,onStatus}={}){
   const key=(S.settings.key||"").replace(/\s+/g,"");
   if(!key)throw new Error("Kein Gemini-Schlüssel – bitte unter Einstellungen (Zahnrad oben) eintragen.");
-  const models=[S.settings.m1,S.settings.m2].map(m=>String(m||"").replace(/\s+/g,"")).filter(Boolean);
+  let models=[S.settings.m1,S.settings.m2].map(m=>String(m||"").replace(/\s+/g,"")).filter(Boolean);
+  if(fast)models=models.reverse();
   const body={contents:[{parts}],generationConfig:{responseMimeType:"application/json",thinkingConfig:{thinkingLevel:"low"}}};
   if(video)body.generationConfig.mediaResolution="MEDIA_RESOLUTION_LOW";
   let last="";
   for(const [i,m] of models.entries()){
-    const lim=i<models.length-1?75:150,t0=Date.now();
-    const say=()=>onStatus?.((i?`Hauptmodell zu langsam oder ausgelastet – versuche ${m} … `:`Gemini (${m}) arbeitet … `)+Math.round((Date.now()-t0)/1000)+" s");
+    const lim=i<models.length-1?(fast?45:75):150,t0=Date.now();
+    const say=()=>onStatus?.((i?`Erstes Modell zu langsam oder ausgelastet – versuche ${m} … `:`Gemini (${m}) arbeitet … `)+Math.round((Date.now()-t0)/1000)+" s");
     say();const iv=setInterval(say,1000);
     const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),lim*1000);
     try{
@@ -454,7 +457,7 @@ async function gemini(parts,{video=false,onStatus}={}){
         throw new Error(last);
       }
       const txt=(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
-      const o=parseJson(txt);if(o)return o;
+      const o=parseJson(txt);if(o){Object.defineProperty(o,"_m",{value:m});return o}
       last="Antwort war kein Rezept.";
     }catch(e){if(e.name==="AbortError")last="Zeitüberschreitung";else if(e instanceof TypeError)last="Keine Verbindung zu Google";else throw e}
     finally{clearTimeout(tm);clearInterval(iv)}
@@ -464,7 +467,7 @@ async function gemini(parts,{video=false,onStatus}={}){
 
 const vmsg=(t,err)=>{const m=$("#vmsg");m.textContent=t;m.className="msg"+(err?" err":"")};
 const imsg=(t,err)=>{const m=$("#imsg");m.textContent=t;m.className="msg"+(err?" err":"")};
-function showImported(o,url){if(url&&!o.url)o.url=url;editForm(clean(o),true)}
+function showImported(o,url){if(url&&!o.url)o.url=url;editForm(clean(o),true,url?o._m:null)}
 
 async function fromVideo(){
   const url=ytUrl($("#url").value.trim());
@@ -481,7 +484,7 @@ async function fromText(){
   const raw=$("#raw").value.trim();if(!raw){imsg("Bitte erst Text einfügen.",1);return}
   const j=parseJson(raw);if(j&&Array.isArray(j.ingredients)){showImported(j);return}
   $("#ext").disabled=true;
-  try{const o=await gemini([{text:`Aus dem folgenden Text (Videobeschreibung, Transkript oder Rezept) erstellst du ein sauberes Rezept.\n${RULES}\n\nText:\n"""\n${raw.slice(0,60000)}\n"""`}],{onStatus:t=>imsg(t)});
+  try{const o=await gemini([{text:`Aus dem folgenden Text (Videobeschreibung, Transkript oder Rezept) erstellst du ein sauberes Rezept.\n${RULES}\n\nText:\n"""\n${raw.slice(0,60000)}\n"""`}],{fast:true,onStatus:t=>imsg(t)});
     if(!Array.isArray(o.ingredients))throw new Error("Kein Rezept erkannt.");imsg("");showImported(o)}
   catch(e){imsg(e.message,1)}finally{$("#ext").disabled=false}
 }
@@ -506,7 +509,7 @@ ${JSON.stringify(base)}
 Videobeschreibung:
 """
 ${desc.slice(0,20000)}
-"""`}],{onStatus:t=>{m.textContent=t}});
+"""`}],{fast:true,onStatus:t=>{m.textContent=t}});
     if(!Array.isArray(o.ingredients))throw new Error("Kein Rezept zurückbekommen.");
     editForm(clean({...o,id:r.id,created:r.created,url:r.url,photo,source:r.source}),isNew);
     const m2=$("#mmsg");if(m2)m2.textContent="Abgeglichen – prüfen und speichern.";
