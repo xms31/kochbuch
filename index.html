@@ -202,6 +202,8 @@ nav .bd{background:var(--metal);color:#1a1209;font-weight:600;border-radius:999p
 .login .logo{width:96px;height:96px;border-radius:22px;display:block;margin-bottom:18px}
 </style>
 <input type="file" id="phf" accept="image/*" hidden>
+<style>.ho{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}.ho.on{display:flex}.ho img{width:110px;height:110px;border-radius:24px;margin-bottom:20px}.ho h1{font-size:34px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}.ho p{color:var(--mute);max-width:320px;margin:0 auto 20px}</style>
+<div class="ho" id="handoff"><div><img src="icon-192.png" alt=""><h1>Im Kochbuch abgelegt ✓</h1><p>Öffne jetzt deine Kochbuch-App – dort wird das Rezept automatisch ausgelesen. Dieses Fenster kannst du schließen.</p><button class="btn alt" id="hoHere">Lieber hier auslesen</button></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
 <div class="login" id="login"><div class="in">
   <img class="logo" src="icon-192.png" alt="">
@@ -235,9 +237,11 @@ const SAMPLES=[
 
 let S={recipes:[],plan:[],list:{checked:{},extra:[]},settings:{...DEF}};
 let tag="Alle",FB=null,user=null,pending=null,fbWanted=!!(window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey);
+let handoff=false;
 function tryPending(final){
   if(!pending)return;
   if(fbWanted&&!user)return;
+  if(fbWanted){const u=pending;pending=null;handOver(u);return}
   if(S.settings.key){pending=null;fromVideo()}
   else if(final||!fbWanted){pending=null;vmsg("Erst unter Einstellungen (Zahnrad oben) den Gemini-Schlüssel eintragen.",1)}
 }
@@ -490,9 +494,15 @@ async function queueVideo(url){
   const r=clean({id:uid(),title:"Wird ausgelesen …",url,pending:true,tries:1,servings:2,ingredients:[],steps:[]});
   S.recipes.unshift(r);await saveRecipe(r);render();
 }
+async function handOver(url){
+  handoff=true;
+  const r=clean({id:uid(),title:"Wird ausgelesen …",url:ytUrl(url),pending:true,tries:0,servings:2,ingredients:[],steps:[]});
+  S.recipes.unshift(r);await saveRecipe(r);render();
+  const ov=$("#handoff");ov.classList.add("on");
+}
 let working=false;
 async function work(){
-  if(working||document.hidden||!S.settings.key||(fbWanted&&!user))return;
+  if(handoff||working||document.hidden||!S.settings.key||(fbWanted&&!user))return;
   const r=S.recipes.filter(x=>x.pending).sort((a,b)=>(a.tries||0)-(b.tries||0))[0];if(!r)return;
   working=true;
   try{
@@ -632,7 +642,8 @@ $("#addX").onclick=()=>{const v=$("#extra").value.trim();if(!v)return;S.list.ext
 $("#extra").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addX").click()});
 $("#clrD").onclick=()=>{S.list.extra=S.list.extra.filter(x=>!S.list.checked["x|"+x.id]);for(const k of Object.keys(S.list.checked))if(k.startsWith("x|"))delete S.list.checked[k];renderShop();saveList()};
 $("#cpy").onclick=async e=>{const its=shopItems().filter(i=>!S.list.checked[i.key]);const txt=CATS.map(c=>{const g=its.filter(i=>i.cat===c);return g.length?c+"\n"+g.map(i=>"- "+[fmt(i.amount,i.unit),i.name].filter(Boolean).join(" ")).join("\n"):""}).filter(Boolean).join("\n\n");try{await navigator.clipboard.writeText(txt||"Liste ist leer");e.target.textContent="Kopiert ✓"}catch(err){e.target.textContent="Kopieren nicht erlaubt"}};
-$("#vid").onclick=fromVideo;$("#ext").onclick=fromText;
+$("#vid").onclick=fromVideo;
+$("#hoHere").onclick=()=>{handoff=false;$("#handoff").classList.remove("on");go("bibliothek");work()};$("#ext").onclick=fromText;
 addEventListener("hashchange",route);
 
 lsLoad();render();fillSettings();renderAcc();route();setTimeout(work,4000);
