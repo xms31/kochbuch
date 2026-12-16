@@ -58,6 +58,22 @@ section[data-v]{display:none}section[data-v].on{display:block}
 
 <main>
 <style>
+.onb{background:linear-gradient(180deg,#2a2013,#1a140c);border:1px solid #6b5129;border-radius:18px;padding:16px;margin-bottom:16px}
+.onb h2{font-size:22px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px}
+.onb ol{margin:6px 0 10px;padding-left:22px}.onb li{margin:4px 0}
+</style>
+<div class="onb" id="onb" hidden>
+  <h2>Noch ein Schritt</h2>
+  <p class="small" style="margin:0">Damit die App Rezepte aus Videos und Websites auslesen kann, brauchst du einen kostenlosen Gemini-Schlüssel. Dauert 2 Minuten, keine Zahlungsdaten nötig.</p>
+  <ol>
+    <li><a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> öffnen und mit deinem Google-Konto anmelden.</li>
+    <li><b>„API-Schlüssel erstellen“</b> tippen und den Schlüssel kopieren.</li>
+    <li>Hier einfügen und speichern:</li>
+  </ol>
+  <div class="row"><input id="onbKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Schlüssel einfügen" style="flex:1"><button class="btn" id="onbSave">Speichern</button></div>
+  <div class="msg" id="onbMsg" role="status"></div>
+</div>
+<style>
 .search{display:flex;gap:8px;margin-bottom:14px}
 .tags{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
 .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;background:var(--bg)}
@@ -273,7 +289,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 1.7</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 1.8</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -330,7 +346,7 @@ nav .bd{background:var(--metal);color:#1a1209;font-weight:600;border-radius:999p
 <div class="login" id="login"><div class="in">
   <img class="logo" src="icon-192.png" alt="">
   <h1>Kochbuch</h1>
-  <p class="small">Melde dich an, damit deine Rezepte auf allen Geräten da sind.</p>
+  <p class="small">Melde dich an, damit deine Rezepte auf allen Geräten da sind. Neu hier? Konto erstellen – danach brauchst du nur noch einen kostenlosen Gemini-Schlüssel (2 Minuten, die App führt dich hin).</p>
   <label for="lMail">E-Mail</label><input id="lMail" type="email" autocomplete="email" autocapitalize="off">
   <label for="lPw">Passwort (mind. 6 Zeichen)</label><input id="lPw" type="password" autocomplete="current-password">
   <div class="row" style="margin-top:14px"><button class="btn" id="lIn">Anmelden</button><button class="btn alt" id="lUp">Konto erstellen</button></div>
@@ -410,7 +426,7 @@ function listen(){
     S.recipes=rs.sort((a,b)=>(b.created||0)-(a.created||0));
     if(plan)S.plan=plan;if(list)S.list={checked:list.checked||{},extra:list.extra||[]};
     if(set)S.settings={...DEF,...set};
-    lsSave();setSync(snap.metadata.fromCache?"Offline":"Synchronisiert");render();fillSettings();if(!document.activeElement||document.activeElement.id!=="sName")renderAcc();tryPending(!snap.metadata.fromCache);setTimeout(work,2000);
+    if(!snap.metadata.fromCache)settingsReady=true;lsSave();setSync(snap.metadata.fromCache?"Offline":"Synchronisiert");render();fillSettings();if(!document.activeElement||document.activeElement.id!=="sName")renderAcc();tryPending(!snap.metadata.fromCache);setTimeout(work,2000);
   },()=>setSync("Sync-Fehler"));
 }
 
@@ -776,8 +792,16 @@ function fillSettings(){
   if(document.activeElement?.id!=="sM2")$("#sM2").value=s.m2||DEF.m2;
 }
 const smsg=(t,err)=>{const m=$("#smsg");m.textContent=t;m.className="msg"+(err?" err":"")};
-$("#sSave").onclick=async()=>{S.settings={...S.settings,key:$("#sKey").value.replace(/\s+/g,""),m1:$("#sM1").value.trim()||DEF.m1,m2:$("#sM2").value.trim()||DEF.m2};await saveSettings();smsg("Gespeichert.")};
+$("#sSave").onclick=async()=>{S.settings={...S.settings,key:$("#sKey").value.replace(/\s+/g,""),m1:$("#sM1").value.trim()||DEF.m1,m2:$("#sM2").value.trim()||DEF.m2};await saveSettings();smsg("Gespeichert.");renderOnb()};
 $("#sTest").onclick=async()=>{$("#sSave").click();smsg("Teste …");try{await gemini([{text:'Antworte mit {"ok":true}'}],{onStatus:t=>smsg(t)});smsg("Verbindung klappt ✓")}catch(e){smsg(e.message,1)}};
+$("#onbSave").onclick=async()=>{
+  const k=$("#onbKey").value.replace(/\s+/g,""),m=$("#onbMsg");
+  if(k.length<20){m.textContent="Das sieht nicht nach einem vollständigen Schlüssel aus.";m.className="msg err";return}
+  S.settings={...S.settings,key:k};await saveSettings();fillSettings();
+  m.className="msg";m.textContent="Gespeichert – teste die Verbindung …";$("#onb").hidden=false;
+  try{await gemini([{text:'Antworte mit {"ok":true}'}],{fast:true,rounds:2,onStatus:t=>{m.textContent=t}});m.textContent="Verbindung klappt ✓ – viel Spaß beim Kochen!";setTimeout(renderOnb,2500)}
+  catch(e){m.className="msg err";m.textContent=e.busy?"Schlüssel gespeichert ✓ – Gemini ist gerade nur ausgelastet, das klappt später.":"Schlüssel gespeichert, aber der Test schlug fehl: "+e.message;if(e.busy)setTimeout(renderOnb,4000)}
+};
 $("#scUrl").textContent=location.origin+location.pathname+"#import=";
 
 $("#exp").onclick=async e=>{const t=JSON.stringify({recipes:S.recipes.map(r=>({...r,photo:""})),plan:S.plan});try{await navigator.clipboard.writeText(t);e.target.textContent="Kopiert ✓ (ohne Fotos)"}catch(err){$("#impTxt").value=t;$("#dmsg2").textContent="Kopieren nicht erlaubt – Text steht im Feld darunter."}};
@@ -790,8 +814,14 @@ $("#imp").onclick=async()=>{
 
 /* ================= Navigation ================= */
 const TITLES={bibliothek:"Bibliothek",woche:"Wochenplan",einkauf:"Einkaufsliste",import:"Import",freunde:"Von Freunden",einstellungen:"Einstellungen"};
-function go(v){if(!TITLES[v])v="bibliothek";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));$("#vt").textContent=TITLES[v];if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
-function render(){renderLib();renderWeek();renderShop()}
+function go(v){if(!TITLES[v])v="bibliothek";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));$("#vt").textContent=TITLES[v];renderOnb();if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
+let settingsReady=!fbWanted;
+function renderOnb(){
+  const v=document.querySelector("section[data-v].on")?.dataset.v;
+  const show=settingsReady&&(!fbWanted||user)&&!S.settings.key&&v!=="einstellungen";
+  $("#onb").hidden=!show;
+}
+function render(){renderLib();renderWeek();renderShop();renderOnb()}
 function route(){
   const q=new URLSearchParams(location.search);
   if(q.has("text")||q.has("url")||q.has("title")){
