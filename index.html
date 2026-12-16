@@ -14,24 +14,24 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0c0a08;--card:#17130e;--ink:#f3ead9;--mute:#a69780;--line:#2e261b;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:linear-gradient(135deg,#f7df9c 0%,#d9a84f 40%,#a8732a 75%,#e6c27a 100%);--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+:root{color-scheme:dark;--bg:#0c0a08;--card:#14110d;--ink:#f3ead9;--mute:#a69780;--line:#241e16;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:#d6ad5e;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.08;margin:0}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px}
 input,textarea,select{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 a{color:var(--redink)}
-.btn{background:var(--metal);color:#1a1209;border-radius:14px;padding:0 18px;font-weight:600;white-space:nowrap}.btn.alt{background:var(--card);color:var(--redink);border:1px solid #5b4626}.btn.grn{background:var(--metal);color:#1a1209}
+.btn{background:var(--metal);color:#1a1209;border-radius:14px;padding:0 18px;font-weight:600;white-space:nowrap}.btn.alt{background:#1d1913;color:var(--ink);border:0}.btn.grn{background:var(--metal);color:#1a1209}
 .btn:disabled{opacity:.5}
 .small{font-size:13px;color:var(--mute)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card{background:var(--card);border:0;border-radius:16px;padding:16px;margin-bottom:12px}
 .card h2{font-size:22px;margin-bottom:6px}
 label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
 textarea{min-height:130px;resize:vertical}
@@ -45,9 +45,9 @@ code{overflow-wrap:anywhere}
 <body>
 
 <style>
-header{background:#080706;color:var(--ink);padding:calc(18px + var(--sat)) 18px 22px;border-bottom:1px solid #3d3020;box-shadow:0 1px 0 #000}
+header{background:var(--bg);color:var(--ink);padding:calc(18px + var(--sat)) 18px 8px}
 header .in{max-width:760px;margin:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-header h1{font-size:clamp(30px,9vw,40px);white-space:nowrap;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+header h1{font-size:clamp(28px,8.5vw,34px);white-space:nowrap;color:var(--ink)}
 header .rt{display:flex;align-items:center;gap:6px}
 #sync{display:block;font-size:13px;color:var(--mute);margin-top:4px;min-height:1em}
 #gear{width:44px;color:var(--gold)}#gear svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
@@ -76,23 +76,36 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <style>
 .search{display:flex;gap:8px;margin-bottom:14px}
 .tags{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-.chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;background:var(--bg)}
-.chip.on{background:var(--metal);color:#1a1209;border-color:transparent;font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.rc{background:linear-gradient(180deg,#1b1610,#141009);border-radius:18px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);min-height:150px;overflow:hidden}
-.rc h3{font-size:20px}
-.rc img{width:calc(100% + 32px);max-width:none;margin:-16px -16px 4px;aspect-ratio:16/10;object-fit:cover;display:block}
-.rc .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);margin-top:auto}
+.chip{flex:none;border:1px solid #2c251c;color:var(--mute);border-radius:999px;padding:0 14px;min-height:36px;font-size:14px;background:var(--bg)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:18px 12px}
+.rc{background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:0;transition:transform .15s}.rc:active{transform:scale(.97)}
+.cv{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;margin-bottom:6px;display:flex;align-items:flex-end;padding:12px}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .mono{font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--gold);line-height:1}
+.cv .bdg{position:absolute;top:8px;left:8px;background:#0c0a08cc;color:var(--ink);font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}
+.rc h3{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+
+.rc .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mute)}
 .rc .kc{color:var(--redink);font-weight:600}
-.pend{border-style:dashed}.nw{align-self:flex-start;background:var(--gold);color:#1b1714;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
+.pend .cv{outline:1px dashed #4a3d2a;outline-offset:-1px}.nw{position:absolute;top:8px;left:8px;z-index:1;background:var(--gold);color:#1b1714;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
 .spin{width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
 .yt{display:inline-block;background:#2a2116;color:var(--redink);border:1px solid #5b4626;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px}
 </style>
 <section data-v="bibliothek" class="on">
+  <style>.seg{display:inline-flex;background:#17140f;border-radius:12px;padding:3px;margin:0 0 14px}.seg button{min-height:36px;padding:0 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mute)}.seg button.on{background:var(--ink);color:var(--bg)}</style>
+  <div class="seg" id="seg" hidden><button data-seg="mine" class="on">Meine Rezepte</button><button data-seg="friends">Von Freunden</button></div>
+  <div id="libMine">
   <div class="search"><input id="q" type="search" placeholder="Rezept oder Zutat suchen" aria-label="Suchen"><button class="btn" id="newR">+ Neu</button></div>
   <div class="tags" id="tagbar"></div>
   <div class="grid" id="lib"></div>
   <p class="note" id="libnote"></p>
+  </div>
+  <div id="libFr" hidden>
+  <p class="small" style="margin:0 0 14px">Rezepte, die deine Freunde geteilt haben. Antippen und übernehmen. Eigene Rezepte teilst du im Rezept über „Mit Freunden teilen“.</p>
+  <input id="fq" type="search" placeholder="Geteilte Rezepte durchsuchen" aria-label="Suchen" style="margin-bottom:14px">
+  <div class="grid" id="fr"></div>
+  </div>
 </section>
 
 <style>
@@ -155,12 +168,6 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <div class="row" style="margin-top:12px"><button class="btn" id="ext">Auslesen</button></div>
     <div class="msg" id="imsg" role="status"></div>
   </div>
-</section>
-
-<section data-v="freunde">
-  <p class="small" style="margin:0 0 14px">Rezepte, die deine Freunde geteilt haben. Antippen und in deine Bibliothek übernehmen. Eigene Rezepte teilst du im Rezept über „Mit Freunden teilen“.</p>
-  <input id="fq" type="search" placeholder="Geteilte Rezepte durchsuchen" aria-label="Suchen" style="margin-bottom:14px">
-  <div class="grid" id="fr"></div>
 </section>
 
 <section data-v="einstellungen">
@@ -252,7 +259,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <details><summary>10 · Rezepte mit Freunden teilen</summary>
       <ul>
         <li><b>Teilen:</b> Rezept öffnen → <b>Mit Freunden teilen</b>.</li>
-        <li><b>Entdecken:</b> Reiter <b>Freunde</b> → Rezept antippen → <b>In meine Bibliothek übernehmen</b>.</li>
+        <li><b>Entdecken:</b> <b>Bibliothek</b> → oben <b>„Von Freunden“</b> → Rezept antippen → <b>In meine Bibliothek übernehmen</b>.</li>
         <li>Deinen Anzeigenamen stellst du oben bei „Konto“ ein.</li>
       </ul>
       <p class="tip">Übernommene Rezepte sind deine eigene Kopie – du kannst sie frei ändern.</p>
@@ -289,7 +296,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 1.8</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.0</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -315,7 +322,6 @@ nav .bd{background:var(--metal);color:#1a1209;font-weight:600;border-radius:999p
   <button data-go="woche"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Woche</button>
   <button data-go="einkauf"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><span>Einkauf<span class="bd" id="bd" hidden></span></span></button>
   <button data-go="import"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Import</button>
-  <button data-go="freunde" id="navFr" hidden><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></svg>Freunde</button>
 </div></nav>
 
 <style>
@@ -445,7 +451,7 @@ async function initFirebase(){
       user=u;
       $("#login").classList.toggle("on",!u);
       renderAcc();
-      if(u){setSync("Lädt …");listen();listenShared();$("#navFr").hidden=false}else{if(unsub)unsub();if(unsubSh)unsubSh();SH=[];$("#navFr").hidden=true;S={recipes:[],plan:[],list:{checked:{},extra:[]},settings:{...DEF}};lsSave();render();fillSettings();setSync("")}
+      if(u){setSync("Lädt …");listen();listenShared();$("#seg").hidden=false}else{if(unsub)unsub();if(unsubSh)unsubSh();SH=[];$("#seg").hidden=true;setSeg("mine");S={recipes:[],plan:[],list:{checked:{},extra:[]},settings:{...DEF}};lsSave();render();fillSettings();setSync("")}
     });
   }catch(e){fbWanted=false;$("#login").classList.remove("on");setSync("Nur dieses Gerät");console.error(e);tryPending(true)}
 }
@@ -484,22 +490,32 @@ const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\
 const ytUrl=u=>{const id=ytId(u);return id?"https://www.youtube.com/watch?v="+id:null};
 
 /* ================= Bibliothek ================= */
+const hue=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))%360;return h};
+const mono=t=>String(t).replace(EST,"").split(/[\s-]+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const cover=(r,badge="")=>`<div class="cv" style="background:hsl(${18+hue(r.title)%34} ${18+hue(r.title)%10}% ${11+hue(r.title)%6}%)">${okPhoto(r.photo)?`<img src="${r.photo}" alt="" loading="lazy">`:`<span class="mono">${esc(mono(r.title))}</span>`}${badge}</div>`;
 function renderLib(){
   const q=$("#q").value.trim().toLowerCase(),list=all();
   const tags=["Alle",...new Set(list.flatMap(r=>r.tags||[]))];
   if(!tags.includes(tag))tag="Alle";
   $("#tagbar").innerHTML=tags.map(t=>`<button class="chip${t===tag?" on":""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
   const f=list.filter(r=>(tag==="Alle"||(r.tags||[]).includes(tag))&&(!q||r.title.toLowerCase().includes(q)||r.ingredients.some(i=>i.name.toLowerCase().includes(q))));
-  $("#lib").innerHTML=f.map(r=>r.failed?`<button class="rc pend" data-open="${esc(r.id)}"><h3>${esc(r.title)}</h3><span class="small">Diese Seite ließ sich nicht lesen. Antippen für Hilfe.</span></button>`:r.pending?`<button class="rc pend" data-open="${esc(r.id)}"><h3>Wird ausgelesen …</h3><span class="small">${isYT(r.url)?"Gemini schaut sich das Video an":"Gemini liest die Rezeptseite"}. Das passiert automatisch im Hintergrund, sobald Kapazität frei ist.</span><span class="meta"><span class="yt">${isYT(r.url)?"YouTube":esc(host(r.url))}</span><span class="spin" aria-hidden="true"></span></span></button>`:`<button class="rc" data-open="${esc(r.id)}">${r.review?'<span class="nw">Neu – bitte prüfen</span>':""}${okPhoto(r.photo)?`<img src="${r.photo}" alt="" loading="lazy">`:""}<h3>${esc(r.title)}</h3><span class="small">${esc(r.ingredients.slice(0,4).map(i=>i.name.replace(EST,"")).join(", "))}</span><span class="meta">${r.url?`<span class="yt">${isYT(r.url)?"YouTube":esc(host(r.url))}</span>`:""}${r.time?`<span>${esc(r.time)}</span>`:""}<span>${r.servings} Port.</span>${r.nutrition?.kcal?`<span class="kc">${Math.round(r.nutrition.kcal)} kcal</span>`:""}</span></button>`).join("")||'<p class="small">Nichts gefunden.</p>';
+  $("#lib").innerHTML=f.map(r=>{
+    if(r.failed)return `<button class="rc pend" data-open="${esc(r.id)}">${cover({title:host(r.url)||"?"},'<span class="bdg">Nicht lesbar</span>')}<h3>${esc(host(r.url))}</h3><span class="meta">Antippen für Hilfe</span></button>`;
+    if(r.pending)return `<button class="rc pend" data-open="${esc(r.id)}"><div class="cv" style="background:#16130f;align-items:center;justify-content:center"><span class="spin" aria-hidden="true" style="width:26px;height:26px;border-width:3px"></span><span class="bdg">${isYT(r.url)?"YouTube":esc(host(r.url))}</span></div><h3>Wird ausgelesen …</h3><span class="meta">läuft im Hintergrund</span></button>`;
+    const meta=[r.time?esc(r.time):"",r.nutrition?.kcal?`<span class="kc">${Math.round(r.nutrition.kcal)} kcal</span>`:"",r.url?(isYT(r.url)?"YouTube":esc(host(r.url))):""].filter(Boolean).join(" · ");
+    return `<button class="rc" data-open="${esc(r.id)}">${cover(r,r.review?'<span class="nw">Neu – bitte prüfen</span>':"")}<h3>${esc(r.title)}</h3><span class="meta">${meta}</span></button>`;
+  }).join("")||'<p class="small">Nichts gefunden.</p>';
   $("#libnote").textContent=S.recipes.length?`${S.recipes.length} ${S.recipes.length===1?"Rezept":"Rezepte"} gespeichert`:"Beispielrezepte – sie verschwinden, sobald du dein erstes eigenes Rezept speicherst.";
 }
 
 /* ================= Freunde ================= */
+let segMode="mine";
+function setSeg(v){segMode=v;document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.dataset.seg===v));$("#libMine").hidden=v!=="mine";$("#libFr").hidden=v!=="friends";if(v==="friends")renderShared()}
 function renderShared(){
   const el=$("#fr");if(!el)return;
   const q=($("#fq").value||"").trim().toLowerCase();
   const f=SH.filter(x=>!q||x.recipe.title.toLowerCase().includes(q)||x.byName.toLowerCase().includes(q)||x.recipe.ingredients.some(i=>i.name.toLowerCase().includes(q)));
-  el.innerHTML=f.map(x=>{const r=x.recipe,mine=user&&x.by===user.uid;return `<button class="rc" data-sopen="${esc(x.id)}">${okPhoto(r.photo)?`<img src="${r.photo}" alt="" loading="lazy">`:""}<h3>${esc(r.title)}</h3><span class="small">${mine?"von dir":"von "+esc(x.byName)}</span><span class="meta">${r.time?`<span>${esc(r.time)}</span>`:""}<span>${r.servings} Port.</span>${r.nutrition?.kcal?`<span class="kc">${Math.round(r.nutrition.kcal)} kcal</span>`:""}</span></button>`}).join("")||'<p class="small">Noch hat niemand Rezepte geteilt. Fang an: Öffne ein Rezept und tippe auf „Mit Freunden teilen“.</p>';
+  el.innerHTML=f.map(x=>{const r=x.recipe,mine=user&&x.by===user.uid;return `<button class="rc" data-sopen="${esc(x.id)}">${cover(r)}<h3>${esc(r.title)}</h3><span class="meta">${mine?"von dir":"von "+esc(x.byName)}${r.time?" · "+esc(r.time):""}</span></button>`}).join("")||'<p class="small">Noch hat niemand Rezepte geteilt. Fang an: Öffne ein Rezept und tippe auf „Mit Freunden teilen“.</p>';
 }
 function openShared(id){
   const x=SH.find(y=>y.id===id);if(!x)return;
@@ -813,8 +829,8 @@ $("#imp").onclick=async()=>{
 };
 
 /* ================= Navigation ================= */
-const TITLES={bibliothek:"Bibliothek",woche:"Wochenplan",einkauf:"Einkaufsliste",import:"Import",freunde:"Von Freunden",einstellungen:"Einstellungen"};
-function go(v){if(!TITLES[v])v="bibliothek";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));$("#vt").textContent=TITLES[v];renderOnb();if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
+const TITLES={bibliothek:"Bibliothek",woche:"Wochenplan",einkauf:"Einkaufsliste",import:"Import",einstellungen:"Einstellungen"};
+function go(v){if(v==="freunde"){v="bibliothek";setTimeout(()=>setSeg("friends"))}if(!TITLES[v])v="bibliothek";document.querySelectorAll("section[data-v]").forEach(s=>s.classList.toggle("on",s.dataset.v===v));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.go===v));$("#vt").textContent=TITLES[v];renderOnb();if(location.hash!=="#"+v)history.replaceState(null,"","#"+v);scrollTo(0,0)}
 let settingsReady=!fbWanted;
 function renderOnb(){
   const v=document.querySelector("section[data-v].on")?.dataset.v;
@@ -853,7 +869,8 @@ document.addEventListener("click",async e=>{
   else if("save" in d)saveForm();
   else if("merge" in d)mergeDesc(t);
   else if(d.sopen)openShared(d.sopen);
-  else if("share" in d){t.disabled=true;try{if(myShare(cur.id)){await unshare(cur.id);say("Wird nicht mehr geteilt.")}else{await shareRecipe(cur);say("Geteilt ✓ – deine Freunde sehen es unter „Freunde“.")}}catch(e){say("Teilen hat nicht geklappt – sind die neuen Firebase-Regeln eingetragen?")}t.disabled=false}
+  else if(d.seg)setSeg(d.seg);
+  else if("share" in d){t.disabled=true;try{if(myShare(cur.id)){await unshare(cur.id);say("Wird nicht mehr geteilt.")}else{await shareRecipe(cur);say("Geteilt ✓ – deine Freunde sehen es in der Bibliothek unter „Von Freunden“.")}}catch(e){say("Teilen hat nicht geklappt – sind die neuen Firebase-Regeln eingetragen?")}t.disabled=false}
   else if(d.unshare){try{await unshare(d.unshare);closeOv()}catch(e){$("#dmsg").textContent="Hat nicht geklappt."}}
   else if(d.adopt){const x=SH.find(y=>y.id===d.adopt);if(x){const r=clean({...x.recipe,id:uid(),created:Date.now(),source:"shared:"+x.id,from:x.byName,review:false,pending:false});S.recipes.unshift(r);await saveRecipe(r);render();openShared(x.id);$("#dmsg").textContent="In deine Bibliothek übernommen ✓"}}
   else if("retry" in d){t.disabled=true;const m=$("#dmsg");const id=cur.id;try{const o=await importUrl(cur.url,{onStatus:x=>{m.textContent=x}});const n=clean({...o,id,created:cur.created,url:cur.url,pending:false,review:false});const k=S.recipes.findIndex(x=>x.id===id);if(k>=0)S.recipes[k]=n;cur=n;await saveRecipe(n);render();editForm(n,true,o._m)}catch(e){m.textContent=e.busy?"Immer noch ausgelastet – die App versucht es automatisch weiter.":e.message;t.disabled=false}}
