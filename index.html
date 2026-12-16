@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0c0a08;--card:#14110d;--ink:#f3ead9;--mute:#a69780;--line:#241e16;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:#d6ad5e;--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+:root{color-scheme:dark;--bg:#0c0a08;--card:#14110d;--ink:#f3ead9;--mute:#a69780;--line:#241e16;--red:#d4a24c;--redink:#e9c272;--green:#d4a24c;--gold:#e0b45c;--err:#ff8f7a;--metal:#d6ad5e;--sat:env(safe-area-inset-top);--sab:max(8px,min(env(safe-area-inset-bottom),22px))}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
@@ -296,7 +296,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 2.0</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.1</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -311,7 +311,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
 <style>
 nav{position:fixed;left:0;right:0;bottom:0;background:#080706;border-top:1px solid #3d3020;padding-bottom:var(--sab);z-index:5}
 nav .in{max-width:760px;margin:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);min-height:58px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 4px;font-size:12px;color:var(--mute);min-height:54px}
 nav button.on{color:var(--redink);font-weight:600}
 nav button[hidden]{display:none}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
