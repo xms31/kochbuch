@@ -278,6 +278,12 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </details>
   </div>
   <div class="card" id="acc"></div>
+  <div class="card" id="invite">
+    <h2>Freunde einladen</h2>
+    <p class="small" style="margin:0 0 12px">Schick deinen Freunden die App – sie bekommen ein eigenes Konto mit eigenen Rezepten und sehen, was du teilst.</p>
+    <a class="btn" id="invWa" href="#" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-height:48px"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.2.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg>Per WhatsApp einladen</a>
+    <div class="row" style="margin-top:10px"><button class="btn alt" id="invShare" hidden>Andere App …</button><button class="btn alt" id="invCopy">Link kopieren</button></div>
+  </div>
   <div class="card">
     <h2>Gemini</h2>
     <p class="small" style="margin:0">Kostenloser Schlüssel von <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a>. Er wird nur in deinem Konto bzw. auf diesem Gerät gespeichert.</p>
@@ -297,7 +303,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 2.5</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.6</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -811,6 +817,17 @@ function fillSettings(){
 const smsg=(t,err)=>{const m=$("#smsg");m.textContent=t;m.className="msg"+(err?" err":"")};
 $("#sSave").onclick=async()=>{S.settings={...S.settings,key:$("#sKey").value.replace(/\s+/g,""),m1:$("#sM1").value.trim()||DEF.m1,m2:$("#sM2").value.trim()||DEF.m2};await saveSettings();smsg("Gespeichert.");renderOnb()};
 $("#sTest").onclick=async()=>{$("#sSave").click();smsg("Teste …");try{await gemini([{text:'Antworte mit {"ok":true}'}],{onStatus:t=>smsg(t)});smsg("Verbindung klappt ✓")}catch(e){smsg(e.message,1)}};
+const appUrl=()=>location.origin+location.pathname;
+const invText=()=>{const n=user?dispName():"";return `${n?n+" lädt dich ein: ":""}Mein Kochbuch 🍳
+
+Rezepte aus YouTube-Videos und Websites automatisch auslesen, Wochenplan und Einkaufsliste in einem – und kostenlos.
+
+👉 ${appUrl()}
+
+So geht's: Link in Safari öffnen → Teilen → „Zum Home-Bildschirm“ → Konto erstellen. Die App führt dich durch den Rest.`};
+$("#invWa").addEventListener("click",e=>{e.preventDefault();location.href="https://wa.me/?text="+encodeURIComponent(invText())});
+if(navigator.share){$("#invShare").hidden=false;$("#invShare").onclick=()=>navigator.share({title:"Mein Kochbuch",text:invText()}).catch(()=>{})}
+$("#invCopy").onclick=async e=>{try{await navigator.clipboard.writeText(invText());e.target.textContent="Kopiert ✓"}catch(err){e.target.textContent="Kopieren nicht erlaubt"}};
 $("#onbSave").onclick=async()=>{
   const k=$("#onbKey").value.replace(/\s+/g,""),m=$("#onbMsg");
   if(k.length<20){m.textContent="Das sieht nicht nach einem vollständigen Schlüssel aus.";m.className="msg err";return}
