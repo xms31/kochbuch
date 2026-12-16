@@ -297,7 +297,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 2.3</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.4</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -310,9 +310,9 @@ section[data-v]{display:none}section[data-v].on{display:block}
 </main>
 
 <style>
-nav{position:fixed;left:0;right:0;bottom:0;background:#080706;border-top:1px solid #3d3020;padding-bottom:var(--sab);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:#080706;border-top:1px solid #3d3020;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) - 16px));z-index:5}
 nav .in{max-width:760px;margin:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);min-height:58px}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 2px;font-size:12px;color:var(--mute);min-height:52px}
 nav button.on{color:var(--redink);font-weight:600}
 nav button[hidden]{display:none}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
