@@ -296,7 +296,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 2.1</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 2.2</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -891,6 +891,13 @@ $("#cpy").onclick=async e=>{const its=shopItems().filter(i=>!S.list.checked[i.ke
 $("#vid").onclick=fromVideo;$("#web").onclick=()=>fromWeb();
 $("#hoHere").onclick=()=>{handoff=false;$("#handoff").classList.remove("on");go("bibliothek");work()};$("#ext").onclick=fromText;
 addEventListener("hashchange",route);
+function fixNav(){
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  const n=document.querySelector("nav");if(!ios||!sa){n.style.bottom="0";return}
+  const gap=Math.round(screen.height-innerHeight);
+  n.style.bottom=gap>8&&gap<200?(-gap)+"px":"0";
+}
+fixNav();addEventListener("resize",fixNav);addEventListener("orientationchange",()=>setTimeout(fixNav,300));setTimeout(fixNav,800);
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 lsLoad();render();fillSettings();renderAcc();route();setTimeout(work,4000);
