@@ -160,6 +160,7 @@ section[data-v]{display:none}section[data-v].on{display:block}
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
+  <p class="small" style="text-align:center">Kochbuch · Version 1.6</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -288,7 +289,7 @@ function listenShared(){
 let unsub=null;
 function listen(){
   if(unsub)unsub();
-  unsub=FB.onSnapshot(FB.collection(FB.db,"users",user.uid,"items"),snap=>{
+  unsub=FB.onSnapshot(FB.collection(FB.db,"users",user.uid,"items"),{includeMetadataChanges:true},snap=>{
     const rs=[];let plan=null,list=null,set=null;
     snap.forEach(d=>{const k=d.id,v=d.data();if(k.startsWith("r-"))rs.push(v);else if(k==="plan")plan=v.items||[];else if(k==="list")list=v;else if(k==="settings")set=v});
     if(snap.metadata.fromCache&&snap.empty)return;
