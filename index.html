@@ -441,8 +441,10 @@ async function gemini(parts,{video=false,onStatus}={}){
   if(video)body.generationConfig.mediaResolution="MEDIA_RESOLUTION_LOW";
   let last="";
   for(const [i,m] of models.entries()){
-    onStatus?.(i?`Hauptmodell ausgelastet – versuche ${m} …`:`Gemini (${m}) arbeitet …`);
-    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),240000);
+    const lim=i<models.length-1?75:150,t0=Date.now();
+    const say=()=>onStatus?.((i?`Hauptmodell zu langsam oder ausgelastet – versuche ${m} … `:`Gemini (${m}) arbeitet … `)+Math.round((Date.now()-t0)/1000)+" s");
+    say();const iv=setInterval(say,1000);
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),lim*1000);
     try{
       const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body),signal:ctl.signal});
       const j=await res.json().catch(()=>null);
@@ -455,7 +457,7 @@ async function gemini(parts,{video=false,onStatus}={}){
       const o=parseJson(txt);if(o)return o;
       last="Antwort war kein Rezept.";
     }catch(e){if(e.name==="AbortError")last="Zeitüberschreitung";else if(e instanceof TypeError)last="Keine Verbindung zu Google";else throw e}
-    finally{clearTimeout(tm)}
+    finally{clearTimeout(tm);clearInterval(iv)}
   }
   throw new Error(/high demand|overloaded|UNAVAILABLE|quota|exhaust/i.test(last)?"Gemini ist gerade überlastet – bitte in ein paar Minuten nochmal.":last);
 }
@@ -469,7 +471,7 @@ async function fromVideo(){
   if(!url){vmsg("Bitte einen gültigen YouTube-Link einfügen.",1);return}
   $("#vid").disabled=true;
   try{
-    const o=await gemini([{file_data:{file_uri:url},video_metadata:{fps:0.25}},{text:"Schau dir dieses Kochvideo an und schreibe das Rezept auf: Zutaten mit Mengen und die Zubereitung Schritt für Schritt.\n"+RULES}],{video:true,onStatus:t=>vmsg(t+" Das dauert meist 20–60 Sekunden.")});
+    const o=await gemini([{file_data:{file_uri:url},video_metadata:{fps:0.25}},{text:"Schau dir dieses Kochvideo an und schreibe das Rezept auf: Zutaten mit Mengen und die Zubereitung Schritt für Schritt.\n"+RULES}],{video:true,onStatus:t=>vmsg(t)});
     if(!Array.isArray(o.ingredients))throw new Error("Kein Rezept erkannt.");
     vmsg("");showImported(o,url);
   }catch(e){vmsg(e.message,1)}
