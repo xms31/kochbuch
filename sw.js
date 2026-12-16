@@ -1,0 +1,11 @@
+// Kleiner Service Worker: holt immer zuerst die neueste Version aus dem Netz,
+// nutzt den Zwischenspeicher nur, wenn man offline ist.
+const C="kochbuch-v1";
+self.addEventListener("install",()=>self.skipWaiting());
+self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
+self.addEventListener("fetch",e=>{
+  const r=e.request;
+  if(r.method!=="GET"||new URL(r.url).origin!==location.origin)return;
+  e.respondWith(fetch(r).then(res=>{const cp=res.clone();caches.open(C).then(c=>c.put(r,cp)).catch(()=>{});return res})
+    .catch(()=>caches.match(r).then(m=>m||caches.match("./"))));
+});
