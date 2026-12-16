@@ -124,6 +124,14 @@ section[data-v]{display:none}section[data-v].on{display:block}
     <div class="msg" id="vmsg" role="status"></div>
   </div>
   <div class="card">
+    <h2>Rezept von Website</h2>
+    <p class="small" style="margin:0">Link zu einem Rezept im Internet einfügen, z. B. von Chefkoch oder einem Foodblog. Gemini liest die Seite und übernimmt das Rezept.</p>
+    <label for="wurl">Link zur Rezeptseite</label>
+    <input id="wurl" inputmode="url" placeholder="https://…" autocapitalize="off" spellcheck="false">
+    <div class="row" style="margin-top:12px"><button class="btn" id="web">Rezept holen</button></div>
+    <div class="msg" id="wmsg" role="status"></div>
+  </div>
+  <div class="card">
     <h2>Aus Text auslesen</h2>
     <p class="small" style="margin:0">Videobeschreibung, Transkript oder ein Rezept von einer Website einfügen.</p>
     <label for="raw">Text</label>
@@ -140,6 +148,111 @@ section[data-v]{display:none}section[data-v].on{display:block}
 </section>
 
 <section data-v="einstellungen">
+  <style>
+  .guide details{border-top:1px solid var(--line)}.guide details:first-of-type{border-top:0}
+  .guide summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600;cursor:pointer;list-style:none}
+  .guide summary::-webkit-details-marker{display:none}
+  .guide summary::after{content:"+";color:var(--gold);font-size:22px;font-weight:400}
+  .guide details[open] summary::after{content:"–"}
+  .guide ol,.guide ul{margin:0 0 12px;padding-left:22px}.guide li{margin:5px 0}
+  .guide p{margin:0 0 10px}
+  .tip{background:#211a10;border-left:3px solid var(--gold);border-radius:8px;padding:8px 12px;font-size:14px;margin:0 0 12px}
+  </style>
+  <div class="card guide" id="anleitung">
+    <h2>Anleitung</h2>
+    <details><summary>1 · Erste Schritte</summary>
+      <ol>
+        <li><b>Auf den Homescreen:</b> Seite in Safari öffnen → Teilen → „Zum Home-Bildschirm“. Android: Chrome → ⋮ → „App installieren“.</li>
+        <li><b>Konto erstellen:</b> E-Mail und ein neues Passwort eingeben → „Konto erstellen“.</li>
+        <li><b>Gemini-Schlüssel holen:</b> <a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a> → „API-Schlüssel erstellen“ → kopieren. Kostenlos, ohne Zahlungsdaten.</li>
+        <li><b>Schlüssel eintragen:</b> Hier unten bei „Gemini“ einfügen → Speichern → „Verbindung testen“.</li>
+      </ol>
+      <p class="tip">Deinen Gemini-Schlüssel nie weitergeben – jeder braucht seinen eigenen.</p>
+    </details>
+    <details><summary>2 · Rezept aus YouTube-Video</summary>
+      <ol>
+        <li>In YouTube beim Video: Teilen → <b>Link kopieren</b>.</li>
+        <li>Hier: <b>Import</b> → Link bei „Rezept aus Video“ einfügen → <b>Rezept holen</b>.</li>
+        <li>Warten (meist 20–60 Sekunden) → Rezept prüfen → <b>Speichern</b>.</li>
+      </ol>
+      <p class="tip">Noch schneller geht's mit dem Teilen-Menü – siehe Punkt 4.</p>
+    </details>
+    <details><summary>3 · Rezept von einer Website</summary>
+      <ol>
+        <li>Rezeptseite im Browser öffnen → Link kopieren.</li>
+        <li><b>Import</b> → bei „Rezept von Website“ einfügen → <b>Rezept holen</b>.</li>
+        <li>Rezept prüfen → <b>Speichern</b>.</li>
+      </ol>
+      <p class="tip">Klappt es nicht (z. B. Bezahlschranke): Rezepttext auf der Seite markieren, kopieren und bei „Aus Text auslesen“ einfügen.</p>
+    </details>
+    <details><summary>4 · Direkt aus YouTube oder Safari teilen</summary>
+      <p><b>iPhone</b> – einmalig einrichten (Kurzbefehl, siehe Kasten weiter unten), danach:</p>
+      <ol>
+        <li>Video oder Rezeptseite → <b>Teilen</b> → <b>„Ins Kochbuch“</b>.</li>
+        <li>Safari zeigt kurz „Im Kochbuch abgelegt ✓“ – Fenster schließen.</li>
+        <li>Kochbuch-App öffnen: Das Rezept wird automatisch ausgelesen und erscheint mit „Neu – bitte prüfen“.</li>
+      </ol>
+      <p><b>Android:</b> Video oder Seite → <b>Teilen</b> → <b>„Kochbuch“</b>. Fertig.</p>
+      <p class="tip">Beim ersten Mal musst du dich in Safari einmal anmelden.</p>
+    </details>
+    <details><summary>5 · Rezept prüfen und korrigieren</summary>
+      <ul>
+        <li><span class="est">(geschätzt)</span> heißt: Diese Angabe hat die KI vermutet. Kurz prüfen!</li>
+        <li>Erscheint ein roter Hinweis „schnelles Modell“, Mengen, Temperatur und Zeiten besonders genau ansehen.</li>
+        <li>Korrigieren: Rezept öffnen → <b>Bearbeiten</b> → ändern → <b>Speichern</b>.</li>
+        <li>Zutaten schreibst du so: <i>200 g Mehl</i> – eine Zutat pro Zeile.</li>
+      </ul>
+    </details>
+    <details><summary>6 · Mit Videobeschreibung abgleichen</summary>
+      <p>Viele Köche schreiben genaue Mengen und Nährwerte in die Videobeschreibung.</p>
+      <ol>
+        <li>In YouTube die Beschreibung öffnen → Text kopieren.</li>
+        <li>Rezept öffnen → <b>Bearbeiten</b> → unten bei „Mit Videobeschreibung abgleichen“ einfügen → <b>Abgleichen</b>.</li>
+        <li>Prüfen → <b>Speichern</b>.</li>
+      </ol>
+    </details>
+    <details><summary>7 · Fotos</summary>
+      <ol>
+        <li>Rezept öffnen → <b>Foto hinzufügen</b>.</li>
+        <li>Foto aus der Mediathek wählen oder direkt fotografieren.</li>
+      </ol>
+      <p class="tip">Tipp: Im Video beim fertigen Gericht einen Screenshot machen.</p>
+    </details>
+    <details><summary>8 · Wochenplan</summary>
+      <ol>
+        <li>Rezept öffnen → <b>Tag</b> wählen (Mo–So) → mit <b>– / +</b> die Portionen einstellen.</li>
+        <li><b>„In … einplanen“</b> tippen.</li>
+        <li>Im Reiter <b>Woche</b> siehst du alles. Mit <b>×</b> entfernst du ein Gericht.</li>
+      </ol>
+    </details>
+    <details><summary>9 · Einkaufsliste</summary>
+      <ul>
+        <li>Entsteht <b>automatisch</b> aus dem Wochenplan – gleiche Zutaten werden zusammengerechnet.</li>
+        <li>Antippen = abhaken. Oben kannst du eigene Artikel ergänzen.</li>
+        <li><b>Liste kopieren</b> → in Erinnerungen oder Notizen einfügen.</li>
+        <li>Neue Woche: Reiter Woche → <b>Woche leeren</b>.</li>
+      </ul>
+    </details>
+    <details><summary>10 · Rezepte mit Freunden teilen</summary>
+      <ul>
+        <li><b>Teilen:</b> Rezept öffnen → <b>Mit Freunden teilen</b>.</li>
+        <li><b>Entdecken:</b> Reiter <b>Freunde</b> → Rezept antippen → <b>In meine Bibliothek übernehmen</b>.</li>
+        <li>Deinen Anzeigenamen stellst du oben bei „Konto“ ein.</li>
+      </ul>
+      <p class="tip">Übernommene Rezepte sind deine eigene Kopie – du kannst sie frei ändern.</p>
+    </details>
+    <details><summary>11 · Für Yazio</summary>
+      <p>Im Rezept unter „Für Yazio“ stehen die Nährwerte pro Portion → <b>Kopieren</b> → in Yazio als eigenes Lebensmittel anlegen.</p>
+    </details>
+    <details><summary>12 · Wenn etwas hakt</summary>
+      <ul>
+        <li><b>„Gemini ist überlastet“:</b> Kein Fehler bei dir. Die App legt das Rezept als „Wird ausgelesen …“ ab und versucht es automatisch weiter, solange sie offen ist.</li>
+        <li><b>„Offline“:</b> Internet prüfen. Deine Rezepte bleiben trotzdem sichtbar.</li>
+        <li><b>Neue Version fehlt:</b> App ganz schließen und neu öffnen. Die Versionsnummer steht ganz unten.</li>
+        <li><b>Passwort vergessen:</b> Abmelden → „Passwort vergessen?“.</li>
+      </ul>
+    </details>
+  </div>
   <div class="card" id="acc"></div>
   <div class="card">
     <h2>Gemini</h2>
@@ -152,15 +265,15 @@ section[data-v]{display:none}section[data-v].on{display:block}
   </div>
   <div class="card">
     <h2>Kurzbefehl fürs Teilen-Menü</h2>
-    <p class="small" style="margin:0">Damit teilst du ein Video aus der YouTube-App direkt hierher.</p>
+    <p class="small" style="margin:0">Damit teilst du Videos aus YouTube und Rezeptseiten aus Safari direkt hierher.</p>
     <ol>
-      <li>Kurzbefehle-App → neuer Kurzbefehl „Ins Kochbuch“ → ⓘ → „Im Share-Sheet anzeigen“, Eingabe: URLs.</li>
-      <li>Aktion <b>URL codieren</b> mit der Kurzbefehleingabe.</li>
-      <li>Aktion <b>URLs öffnen</b>: Adresse unten kopieren, einfügen und am Ende die Variable <b>Codierte URL</b> einsetzen.</li>
+      <li>Kurzbefehle-App → <b>+</b> → Name „Ins Kochbuch“ → ⓘ → „Im Share-Sheet anzeigen“ einschalten, Eingabe: nur URLs.</li>
+      <li>Aktion <b>URLs öffnen</b> hinzufügen.</li>
+      <li>Adresse unten ins Feld tippen und direkt dahinter die Variable <b>Kurzbefehleingabe</b> einsetzen → Fertig.</li>
     </ol>
     <pre id="scUrl"></pre><button class="btn alt" data-copy="scUrl">Adresse kopieren</button>
   </div>
-  <p class="small" style="text-align:center">Kochbuch · Version 1.6</p>
+  <p class="small" style="text-align:center">Kochbuch · Version 1.7</p>
   <div class="card">
     <h2>Daten</h2>
     <p class="small" style="margin:0">Sicherung als Text – zum Aufbewahren oder um Rezepte aus der Claude-Version zu übernehmen.</p>
@@ -177,6 +290,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:#080706;border-top:1px sol
 nav .in{max-width:760px;margin:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mute);min-height:58px}
 nav button.on{color:var(--redink);font-weight:600}
+nav button[hidden]{display:none}
 nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav .bd{background:var(--metal);color:#1a1209;font-weight:600;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
 </style>
@@ -211,7 +325,7 @@ nav .bd{background:var(--metal);color:#1a1209;font-weight:600;border-radius:999p
 </style>
 <input type="file" id="phf" accept="image/*" hidden>
 <style>.ho{position:fixed;inset:0;z-index:30;background:var(--bg);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}.ho.on{display:flex}.ho img{width:110px;height:110px;border-radius:24px;margin-bottom:20px}.ho h1{font-size:34px;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}.ho p{color:var(--mute);max-width:320px;margin:0 auto 20px}</style>
-<div class="ho" id="handoff"><div><img src="icon-192.png" alt=""><h1>Im Kochbuch abgelegt ✓</h1><p>Öffne jetzt deine Kochbuch-App – dort wird das Rezept automatisch ausgelesen. Dieses Fenster kannst du schließen.</p><button class="btn alt" id="hoHere">Lieber hier auslesen</button></div></div>
+<div class="ho" id="handoff"><div><img src="icon-192.png" alt=""><h1>Im Kochbuch abgelegt ✓</h1><p>Öffne jetzt deine Kochbuch-App – dort wird das Rezept automatisch ausgelesen – egal ob YouTube-Video oder Rezeptseite. Dieses Fenster kannst du schließen.</p><button class="btn alt" id="hoHere">Lieber hier auslesen</button></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sh" id="sh"></div></div>
 <div class="login" id="login"><div class="in">
   <img class="logo" src="icon-192.png" alt="">
@@ -250,7 +364,7 @@ function tryPending(final){
   if(!pending)return;
   if(fbWanted&&!user)return;
   if(fbWanted&&!direct){const u=pending;pending=null;handOver(u);return}
-  if(S.settings.key){pending=null;fromVideo()}
+  if(S.settings.key){const u=pending;pending=null;if(isYT(u))fromVideo();else fromWeb(u)}
   else if(final||!fbWanted){pending=null;vmsg("Erst unter Einstellungen (Zahnrad oben) den Gemini-Schlüssel eintragen.",1)}
 }
 
@@ -344,7 +458,7 @@ const fmt=(a,u)=>{if(a==null)return "";let v=a;if(["g","ml"].includes(u)&&v>=20)
 const normU=u=>{if(!u)return "";const m=UNITS.find(x=>x.toLowerCase()===String(u).toLowerCase().replace(/\.$/,""));if(m)return m;const al={stück:"Stk",stk:"Stk",zehen:"Zehe",esslöffel:"EL",teelöffel:"TL",päckchen:"Pck",dosen:"Dose",liter:"l",gramm:"g"};return al[String(u).toLowerCase()]||u};
 const okPhoto=p=>typeof p==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p);
 function clean(r){
-  const o={id:r.id||uid(),title:String(r.title||"Ohne Titel").slice(0,120),servings:Math.max(1,Math.round(num(r.servings)||2)),time:String(r.time||""),tags:(Array.isArray(r.tags)?r.tags:[]).map(String).slice(0,6),url:String(r.url||""),created:r.created||Date.now(),source:r.source?String(r.source):"",photo:okPhoto(r.photo)?r.photo:"",pending:!!r.pending,review:!!r.review,tries:r.tries|0,from:r.from?String(r.from).slice(0,60):""};
+  const o={id:r.id||uid(),title:String(r.title||"Ohne Titel").slice(0,120),servings:Math.max(1,Math.round(num(r.servings)||2)),time:String(r.time||""),tags:(Array.isArray(r.tags)?r.tags:[]).map(String).slice(0,6),url:String(r.url||""),created:r.created||Date.now(),source:r.source?String(r.source):"",photo:okPhoto(r.photo)?r.photo:"",pending:!!r.pending,review:!!r.review,tries:r.tries|0,failed:!!r.failed,from:r.from?String(r.from).slice(0,60):""};
   o.ingredients=(r.ingredients||[]).map(i=>({name:String(i.name||"").trim(),amount:num(i.amount),unit:normU(i.unit),cat:CATS.includes(i.cat)?i.cat:guess(String(i.name||"").replace(EST,""))})).filter(i=>i.name);
   o.steps=(r.steps||[]).map(s=>String(s).trim()).filter(Boolean);
   const n=r.nutrition||{};o.nutrition={kcal:num(n.kcal),protein:num(n.protein),carbs:num(n.carbs),fat:num(n.fat)};
@@ -360,7 +474,7 @@ function renderLib(){
   if(!tags.includes(tag))tag="Alle";
   $("#tagbar").innerHTML=tags.map(t=>`<button class="chip${t===tag?" on":""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
   const f=list.filter(r=>(tag==="Alle"||(r.tags||[]).includes(tag))&&(!q||r.title.toLowerCase().includes(q)||r.ingredients.some(i=>i.name.toLowerCase().includes(q))));
-  $("#lib").innerHTML=f.map(r=>r.pending?`<button class="rc pend" data-open="${esc(r.id)}"><h3>Wird ausgelesen …</h3><span class="small">Gemini schaut sich das Video an. Das passiert automatisch im Hintergrund, sobald Kapazität frei ist.</span><span class="meta"><span class="yt">YouTube</span><span class="spin" aria-hidden="true"></span></span></button>`:`<button class="rc" data-open="${esc(r.id)}">${r.review?'<span class="nw">Neu – bitte prüfen</span>':""}${okPhoto(r.photo)?`<img src="${r.photo}" alt="" loading="lazy">`:""}<h3>${esc(r.title)}</h3><span class="small">${esc(r.ingredients.slice(0,4).map(i=>i.name.replace(EST,"")).join(", "))}</span><span class="meta">${r.url?'<span class="yt">YouTube</span>':""}${r.time?`<span>${esc(r.time)}</span>`:""}<span>${r.servings} Port.</span>${r.nutrition?.kcal?`<span class="kc">${Math.round(r.nutrition.kcal)} kcal</span>`:""}</span></button>`).join("")||'<p class="small">Nichts gefunden.</p>';
+  $("#lib").innerHTML=f.map(r=>r.failed?`<button class="rc pend" data-open="${esc(r.id)}"><h3>${esc(r.title)}</h3><span class="small">Diese Seite ließ sich nicht lesen. Antippen für Hilfe.</span></button>`:r.pending?`<button class="rc pend" data-open="${esc(r.id)}"><h3>Wird ausgelesen …</h3><span class="small">${isYT(r.url)?"Gemini schaut sich das Video an":"Gemini liest die Rezeptseite"}. Das passiert automatisch im Hintergrund, sobald Kapazität frei ist.</span><span class="meta"><span class="yt">${isYT(r.url)?"YouTube":esc(host(r.url))}</span><span class="spin" aria-hidden="true"></span></span></button>`:`<button class="rc" data-open="${esc(r.id)}">${r.review?'<span class="nw">Neu – bitte prüfen</span>':""}${okPhoto(r.photo)?`<img src="${r.photo}" alt="" loading="lazy">`:""}<h3>${esc(r.title)}</h3><span class="small">${esc(r.ingredients.slice(0,4).map(i=>i.name.replace(EST,"")).join(", "))}</span><span class="meta">${r.url?`<span class="yt">${isYT(r.url)?"YouTube":esc(host(r.url))}</span>`:""}${r.time?`<span>${esc(r.time)}</span>`:""}<span>${r.servings} Port.</span>${r.nutrition?.kcal?`<span class="kc">${Math.round(r.nutrition.kcal)} kcal</span>`:""}</span></button>`).join("")||'<p class="small">Nichts gefunden.</p>';
   $("#libnote").textContent=S.recipes.length?`${S.recipes.length} ${S.recipes.length===1?"Rezept":"Rezepte"} gespeichert`:"Beispielrezepte – sie verschwinden, sobald du dein erstes eigenes Rezept speicherst.";
 }
 
@@ -391,13 +505,14 @@ const say=m=>{flash={t:Date.now(),m};const e=$("#dmsg");if(e)e.textContent=m};
 function openR(id){cur=byId(id);if(!cur)return;curServ=cur.servings;planDay=DAYS[(new Date().getDay()+6)%7];drawDetail();$("#ov").classList.add("on")}
 function drawDetail(){
   if(!planDay)planDay=DAYS[(new Date().getDay()+6)%7];
-  if(cur.pending){$("#sh").innerHTML=`<div class="top"><h2>Wird ausgelesen …</h2><button class="cl" data-close aria-label="Schließen">×</button></div><p>Gemini ist gerade ausgelastet. Die App versucht es automatisch weiter, solange sie geöffnet ist${cur.tries>1?` (bisher ${cur.tries} Versuche)`:""}.</p>${ytId(cur.url)?`<p><a href="https://www.youtube.com/watch?v=${esc(ytId(cur.url))}">Video auf YouTube öffnen</a></p>`:""}<div class="row sec"><button class="btn" data-retry>Jetzt versuchen</button><button class="btn alt" data-del>Entfernen</button></div><div class="msg" id="dmsg"></div>`;return}
+  if(cur.failed){$("#sh").innerHTML=`<div class="top"><h2>Seite nicht lesbar</h2><button class="cl" data-close aria-label="Schließen">×</button></div><p>Gemini konnte das Rezept auf <b>${esc(host(cur.url))}</b> nicht lesen – oft wegen Bezahlschranke, Anmeldung oder Schutz vor automatischen Zugriffen.</p><p><b>So klappt es trotzdem:</b> Seite öffnen, den Rezepttext markieren und kopieren, dann unter Import → „Aus Text auslesen“ einfügen.</p>${/^https:\/\//.test(cur.url)?`<p><a href="${esc(cur.url)}">Seite öffnen</a></p>`:""}<div class="row sec"><button class="btn alt" data-del>Entfernen</button></div><div class="msg" id="dmsg"></div>`;return}
+  if(cur.pending){$("#sh").innerHTML=`<div class="top"><h2>Wird ausgelesen …</h2><button class="cl" data-close aria-label="Schließen">×</button></div><p>Die App liest ${isYT(cur.url)?"das Video":"die Seite"} automatisch aus, solange sie geöffnet ist${cur.tries>1?` (bisher ${cur.tries} Versuche)`:""}.</p>${ytId(cur.url)?`<p><a href="https://www.youtube.com/watch?v=${esc(ytId(cur.url))}">Video auf YouTube öffnen</a></p>`:/^https:\/\//.test(cur.url)?`<p><a href="${esc(cur.url)}">Seite öffnen</a></p>`:""}<div class="row sec"><button class="btn" data-retry>Jetzt versuchen</button><button class="btn alt" data-del>Entfernen</button></div><div class="msg" id="dmsg"></div>`;return}
   const r=cur,f=curServ/r.servings,n=r.nutrition||{},vid=ytId(r.url);
   const ER=/\(geschätzt\)/i,anyEst=r.ingredients.some(i=>ER.test(i.name))||r.steps.some(s=>ER.test(s));
   $("#sh").innerHTML=`${okPhoto(r.photo)?`<img class="hero" src="${r.photo}" alt="">`:""}<div class="top"><h2>${esc(r.title)}</h2><button class="cl" data-close aria-label="Schließen">×</button></div>
   ${r.sample?"":`<div class="row" style="margin:4px 0 8px"><button class="btn alt" data-photo>${r.photo?"Foto ändern":"Foto hinzufügen"}</button>${r.photo?'<button class="btn alt" data-nophoto>Foto entfernen</button>':""}</div>`}
   <p class="small">${[r.time,(r.tags||[]).join(" · ")].filter(Boolean).map(esc).join(" · ")}${r.sample?" · Beispielrezept":""}${r.from?" · von "+esc(r.from):""}</p>
-  ${vid?`<p><a href="https://www.youtube.com/watch?v=${esc(vid)}">Video auf YouTube öffnen</a></p>`:""}
+  ${vid?`<p><a href="https://www.youtube.com/watch?v=${esc(vid)}">Video auf YouTube öffnen</a></p>`:/^https:\/\//.test(r.url)?`<p><a href="${esc(r.url)}">Originalrezept auf ${esc(host(r.url))}</a></p>`:""}
   <div class="sec"><h3>Einplanen</h3><div class="days">${DAYS.map(d=>`<button class="chip${d===planDay?" on":""}" data-pday="${d}">${d}</button>`).join("")}</div>
   <div class="row" style="align-items:center"><div class="step"><button data-sv="-1" aria-label="Weniger Portionen">−</button><b>${curServ} Portionen</b><button data-sv="1" aria-label="Mehr Portionen">+</button></div><button class="btn grn" data-plan>In ${planDay} einplanen</button></div></div>
   ${r.review?'<p class="msg" style="margin-top:4px"><b>Neu im Hintergrund ausgelesen.</b> Bitte kurz prüfen – über „Bearbeiten“ korrigieren und speichern.</p>':""}
@@ -419,7 +534,7 @@ function editForm(r,isNew,model){
   <label for="fT">Titel</label><input id="fT" value="${esc(r.title)}">
   <div class="row"><div style="flex:1"><label for="fS">Portionen</label><input id="fS" inputmode="numeric" value="${esc(r.servings)}"></div><div style="flex:1"><label for="fZ">Zeit</label><input id="fZ" value="${esc(r.time)}"></div></div>
   <label for="fG">Tags (mit Komma)</label><input id="fG" value="${esc((r.tags||[]).join(", "))}">
-  <label for="fU">Video-Link</label><input id="fU" value="${esc(r.url)}">
+  <label for="fU">Link (Video oder Website)</label><input id="fU" value="${esc(r.url)}">
   <label for="fI">Zutaten – eine pro Zeile, z. B. „200 g Mehl“</label><textarea id="fI">${esc(r.ingredients.map(i=>[i.amount==null?"":String(Math.round(i.amount*100)/100).replace(".",","),i.unit,i.name].filter(Boolean).join(" ")).join("\n"))}</textarea>
   <label for="fP">Schritte – einer pro Zeile</label><textarea id="fP">${esc(r.steps.join("\n"))}</textarea>
   <label>Nährwerte pro Portion</label><div class="row">${[["kcal","kcal"],["protein","Eiweiß g"],["carbs","KH g"],["fat","Fett g"]].map(([k,l])=>`<input style="flex:1 1 70px" id="fN${k}" inputmode="decimal" placeholder="${l}" aria-label="${l}" value="${esc(n[k]??"")}">`).join("")}</div>
@@ -489,13 +604,14 @@ ${SCHEMA}`;
 
 function parseJson(t){t=String(t||"").trim().replace(/^```(json)?/i,"").replace(/```$/,"").trim();const a=t.indexOf("{"),b=t.lastIndexOf("}");if(a<0||b<a)return null;try{return JSON.parse(t.slice(a,b+1))}catch(e){return null}}
 
-async function gemini(parts,{video=false,fast=false,onStatus,rounds=4}={}){
+async function gemini(parts,{video=false,fast=false,web=false,onStatus,rounds=4}={}){
   const key=(S.settings.key||"").replace(/\s+/g,"");
   if(!key)throw new Error("Kein Gemini-Schlüssel – bitte unter Einstellungen (Zahnrad oben) eintragen.");
   let models=[S.settings.m1,S.settings.m2].map(m=>String(m||"").replace(/\s+/g,"")).filter(Boolean);
   if(fast)models=models.reverse();
   const body={contents:[{parts}],generationConfig:{responseMimeType:"application/json",thinkingConfig:{thinkingLevel:"low"}}};
   if(video)body.generationConfig.mediaResolution="MEDIA_RESOLUTION_LOW";
+  if(web){delete body.generationConfig.responseMimeType;body.tools=[{url_context:{}}]}
   const ROUNDS=rounds;let last="";
   for(let round=0;round<ROUNDS;round++){
     if(round){
@@ -514,6 +630,7 @@ async function gemini(parts,{video=false,fast=false,onStatus,rounds=4}={}){
           last=j?.error?.message||("HTTP "+res.status);
           if([429,500,503,504].includes(res.status))continue;
           if(res.status===404){last=`Modell „${m}“ nicht gefunden – bitte in den Einstellungen prüfen.`;continue}
+          if(web&&res.status===400&&body.tools?.[0]?.url_context){body.tools=[{google_search:{}}];last="Seite ließ sich nicht direkt öffnen.";continue}
           throw new Error(last);
         }
         const txt=(j?.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");
@@ -530,17 +647,32 @@ async function gemini(parts,{video=false,fast=false,onStatus,rounds=4}={}){
 
 const vmsg=(t,err)=>{const m=$("#vmsg");m.textContent=t;m.className="msg"+(err?" err":"")};
 const imsg=(t,err)=>{const m=$("#imsg");m.textContent=t;m.className="msg"+(err?" err":"")};
-function showImported(o,url){if(url&&!o.url)o.url=url;editForm(clean(o),true,url?o._m:null)}
+function showImported(o,url){if(url&&!o.url)o.url=url;editForm(clean(o),true,url&&isYT(url)?o._m:null)}
 
+const isYT=u=>!!ytId(u);
+const isUrl=u=>/^https?:\/\/[^\s]+\.[^\s]+/i.test(String(u||"").trim());
+const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+const WPROMPT=url=>`Öffne diese Rezeptseite und übernimm das Rezept: ${url}
+- Übernimm Zutaten, Mengen, Temperaturen und Zeiten genau so, wie sie auf der Seite stehen.
+- Stehen Nährwerte auf der Seite, übernimm sie pro Portion; sonst schätze sie.
+- Ignoriere Werbung, Kommentare und die Lebensgeschichte vor dem Rezept.
+- Kannst du die Seite nicht öffnen oder steht dort kein Rezept, antworte nur mit {"notfound":true}.
+${RULES}`;
+async function importUrl(url,opts={}){
+  if(isYT(url))return await gemini(vparts(ytUrl(url)),{video:true,...opts});
+  const o=await gemini([{text:WPROMPT(url)}],{web:true,...opts});
+  if(o&&o.notfound){const e=new Error("Diese Seite ließ sich nicht lesen (evtl. Bezahlschranke oder Anmeldung nötig). Tipp: Rezepttext auf der Seite markieren, kopieren und unten bei „Aus Text auslesen“ einfügen.");e.nf=true;throw e}
+  return o;
+}
 const VPROMPT=()=>"Schau dir dieses Kochvideo an und schreibe das Rezept auf: Zutaten mit Mengen und die Zubereitung Schritt für Schritt.\n"+RULES;
 const vparts=url=>[{file_data:{file_uri:url},video_metadata:{fps:0.25}},{text:VPROMPT()}];
 async function queueVideo(url){
-  const r=clean({id:uid(),title:"Wird ausgelesen …",url,pending:true,tries:1,servings:2,ingredients:[],steps:[]});
+  const r=clean({id:uid(),title:"Wird ausgelesen …",url:ytUrl(url)||url,pending:true,tries:1,servings:2,ingredients:[],steps:[]});
   S.recipes.unshift(r);await saveRecipe(r);render();
 }
 async function handOver(url){
   handoff=true;
-  const r=clean({id:uid(),title:"Wird ausgelesen …",url:ytUrl(url),pending:true,tries:0,servings:2,ingredients:[],steps:[]});
+  const r=clean({id:uid(),title:"Wird ausgelesen …",url:ytUrl(url)||url,pending:true,tries:0,servings:2,ingredients:[],steps:[]});
   S.recipes.unshift(r);await saveRecipe(r);render();
   const ov=$("#handoff");ov.classList.add("on");
 }
@@ -550,21 +682,21 @@ async function work(){
   const r=S.recipes.filter(x=>x.pending).sort((a,b)=>(a.tries||0)-(b.tries||0))[0];if(!r)return;
   working=true;
   try{
-    const o=await gemini(vparts(r.url),{video:true,rounds:1});
+    const o=await importUrl(r.url,{rounds:1});
     if(!Array.isArray(o.ingredients))throw new Error("kein Rezept");
     const n=clean({...o,id:r.id,created:r.created,url:r.url,photo:r.photo,review:true,pending:false});
     const k=S.recipes.findIndex(x=>x.id===r.id);if(k>=0)S.recipes[k]=n;await saveRecipe(n);render();
   }catch(e){
     const k=S.recipes.findIndex(x=>x.id===r.id);
-    if(k>=0){const n={...S.recipes[k],tries:(S.recipes[k].tries|0)+1};S.recipes[k]=n;await saveRecipe(n)}
+    if(k>=0){const n={...S.recipes[k],tries:(S.recipes[k].tries|0)+1};if(e.nf){n.pending=false;n.failed=true;n.title="Nicht lesbar: "+host(n.url)}S.recipes[k]=n;await saveRecipe(n);render()}
   }finally{working=false}
 }
 setInterval(work,60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)setTimeout(work,1500)});
 
 async function fromVideo(){
-  const url=ytUrl($("#url").value.trim());
-  if(!url){vmsg("Bitte einen gültigen YouTube-Link einfügen.",1);return}
+  const raw=$("#url").value.trim(),url=ytUrl(raw);
+  if(!url){if(isUrl(raw)){$("#wurl").value=raw;$("#url").value="";vmsg("");fromWeb(raw);return}vmsg("Bitte einen gültigen YouTube-Link einfügen.",1);return}
   $("#vid").disabled=true;
   try{
     const o=await gemini(vparts(url),{video:true,onStatus:t=>vmsg(t)});
@@ -574,6 +706,16 @@ async function fromVideo(){
     if(e.busy){await queueVideo(url);$("#url").value="";vmsg("Gemini ist gerade sehr beschäftigt. Das Video liegt in deiner Bibliothek und wird automatisch im Hintergrund ausgelesen – du kannst die App ganz normal weiter benutzen.")}
     else vmsg(e.message,1)}
   finally{$("#vid").disabled=false}
+}
+async function fromWeb(url){
+  url=String(url||$("#wurl").value).trim();const m=$("#wmsg");
+  const w=(t,err)=>{m.textContent=t;m.className="msg"+(err?" err":"")};
+  if(!isUrl(url)){w("Bitte einen vollständigen Link einfügen (beginnt mit https://).",1);return}
+  if(isYT(url)){$("#url").value=url;$("#wurl").value="";w("");fromVideo();return}
+  $("#web").disabled=true;
+  try{const o=await importUrl(url,{onStatus:t=>w(t)});if(!Array.isArray(o.ingredients))throw new Error("Kein Rezept erkannt.");w("");$("#wurl").value="";showImported(o,url)}
+  catch(e){if(e.busy){await queueVideo(url);$("#wurl").value="";w("Gemini ist gerade sehr beschäftigt. Die Seite liegt in deiner Bibliothek und wird automatisch im Hintergrund ausgelesen.")}else w(e.message,1)}
+  finally{$("#web").disabled=false}
 }
 async function fromText(){
   const raw=$("#raw").value.trim();if(!raw){imsg("Bitte erst Text einfügen.",1);return}
@@ -654,14 +796,14 @@ function route(){
   const q=new URLSearchParams(location.search);
   if(q.has("text")||q.has("url")||q.has("title")){
     const all=[q.get("url"),q.get("text"),q.get("title")].filter(Boolean).join(" ");
-    const m=all.match(/https?:\/\/\S+/g)||[];const u=m.find(x=>ytId(x));
+    const m=all.match(/https?:\/\/\S+/g)||[];const u=m.find(x=>ytId(x))||m[0];
     history.replaceState(null,"",location.pathname+"#import");
     go("import");
-    if(u){$("#url").value=u;direct=true;pending=u;tryPending(false)}else vmsg("Im geteilten Inhalt war kein YouTube-Link.",1);
+    if(u){if(isYT(u))$("#url").value=u;else $("#wurl").value=u;direct=true;pending=u;tryPending(false)}else vmsg("Im geteilten Inhalt war kein Link.",1);
     return;
   }
   const h=location.hash.slice(1);
-  if(h.startsWith("import=")){let u=h.slice(7);try{u=decodeURIComponent(u)}catch(e){}go("import");$("#url").value=u;if(ytUrl(u)){pending=u;tryPending(false)}return}
+  if(h.startsWith("import=")){let u=h.slice(7);try{u=decodeURIComponent(u)}catch(e){}go("import");if(isYT(u))$("#url").value=u;else $("#wurl").value=u;if(isUrl(u)){pending=u;tryPending(false)}return}
   go(h||"bibliothek");
 }
 
@@ -684,7 +826,7 @@ document.addEventListener("click",async e=>{
   else if("share" in d){t.disabled=true;try{if(myShare(cur.id)){await unshare(cur.id);say("Wird nicht mehr geteilt.")}else{await shareRecipe(cur);say("Geteilt ✓ – deine Freunde sehen es unter „Freunde“.")}}catch(e){say("Teilen hat nicht geklappt – sind die neuen Firebase-Regeln eingetragen?")}t.disabled=false}
   else if(d.unshare){try{await unshare(d.unshare);closeOv()}catch(e){$("#dmsg").textContent="Hat nicht geklappt."}}
   else if(d.adopt){const x=SH.find(y=>y.id===d.adopt);if(x){const r=clean({...x.recipe,id:uid(),created:Date.now(),source:"shared:"+x.id,from:x.byName,review:false,pending:false});S.recipes.unshift(r);await saveRecipe(r);render();openShared(x.id);$("#dmsg").textContent="In deine Bibliothek übernommen ✓"}}
-  else if("retry" in d){t.disabled=true;const m=$("#dmsg");const id=cur.id;try{const o=await gemini(vparts(cur.url),{video:true,onStatus:x=>{m.textContent=x}});const n=clean({...o,id,created:cur.created,url:cur.url,pending:false,review:false});const k=S.recipes.findIndex(x=>x.id===id);if(k>=0)S.recipes[k]=n;cur=n;await saveRecipe(n);render();editForm(n,true,o._m)}catch(e){m.textContent=e.busy?"Immer noch ausgelastet – die App versucht es automatisch weiter.":e.message;t.disabled=false}}
+  else if("retry" in d){t.disabled=true;const m=$("#dmsg");const id=cur.id;try{const o=await importUrl(cur.url,{onStatus:x=>{m.textContent=x}});const n=clean({...o,id,created:cur.created,url:cur.url,pending:false,review:false});const k=S.recipes.findIndex(x=>x.id===id);if(k>=0)S.recipes[k]=n;cur=n;await saveRecipe(n);render();editForm(n,true,o._m)}catch(e){m.textContent=e.busy?"Immer noch ausgelastet – die App versucht es automatisch weiter.":e.message;t.disabled=false}}
   else if("photo" in d)$("#phf").click();
   else if("nophoto" in d){cur.photo="";await saveRecipe(cur);render();drawDetail()}
   else if(d.unplan){S.plan=S.plan.filter(p=>p.id!==d.unplan);await savePlan();render()}
@@ -699,7 +841,7 @@ $("#addX").onclick=()=>{const v=$("#extra").value.trim();if(!v)return;S.list.ext
 $("#extra").addEventListener("keydown",e=>{if(e.key==="Enter")$("#addX").click()});
 $("#clrD").onclick=()=>{S.list.extra=S.list.extra.filter(x=>!S.list.checked["x|"+x.id]);for(const k of Object.keys(S.list.checked))if(k.startsWith("x|"))delete S.list.checked[k];renderShop();saveList()};
 $("#cpy").onclick=async e=>{const its=shopItems().filter(i=>!S.list.checked[i.key]);const txt=CATS.map(c=>{const g=its.filter(i=>i.cat===c);return g.length?c+"\n"+g.map(i=>"- "+[fmt(i.amount,i.unit),i.name].filter(Boolean).join(" ")).join("\n"):""}).filter(Boolean).join("\n\n");try{await navigator.clipboard.writeText(txt||"Liste ist leer");e.target.textContent="Kopiert ✓"}catch(err){e.target.textContent="Kopieren nicht erlaubt"}};
-$("#vid").onclick=fromVideo;
+$("#vid").onclick=fromVideo;$("#web").onclick=()=>fromWeb();
 $("#hoHere").onclick=()=>{handoff=false;$("#handoff").classList.remove("on");go("bibliothek");work()};$("#ext").onclick=fromText;
 addEventListener("hashchange",route);
 
