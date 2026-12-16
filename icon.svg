@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#d9381e"/>
+  <!-- Dampf -->
+  <g fill="none" stroke="#f2b705" stroke-width="22" stroke-linecap="round">
+    <path d="M196 150c-22-24 22-40 0-66"/>
+    <path d="M256 140c-22-24 22-40 0-66"/>
+    <path d="M316 150c-22-24 22-40 0-66"/>
+  </g>
+  <!-- Deckel -->
+  <rect x="226" y="176" width="60" height="26" rx="13" fill="#ffffff"/>
+  <path d="M112 236c0-22 18-36 40-36h208c22 0 40 14 40 36z" fill="#ffffff"/>
+  <!-- Topf -->
+  <path d="M128 252h256v104c0 40-30 68-70 68H198c-40 0-70-28-70-68z" fill="#ffffff"/>
+  <!-- Griffe -->
+  <rect x="78" y="272" width="64" height="30" rx="15" fill="#ffffff"/>
+  <rect x="370" y="272" width="64" height="30" rx="15" fill="#ffffff"/>
+  <!-- Band -->
+  <rect x="128" y="300" width="256" height="22" fill="#1f5c36"/>
+</svg>
